@@ -5,7 +5,7 @@ let isColorSupported =
 
 let formatter = (open, close, replace = open) =>
 	input => {
-		let string = "" + input, index = string.indexOf(close, open.length)
+		let string = "" + input, index = string.indexOf(close)
 		return ~index ? open + replaceClose(string, close, replace, index) + close : open + string + close
 	}
 
