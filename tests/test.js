@@ -146,6 +146,21 @@ test("close sequence replacement", () => {
 	)
 })
 
+test("close sequence replacement for empty nested background", () => {
+	// The bright background open sequence is longer than a regular
+	// background open sequence, so the close sequence of an empty
+	// nested background starts before the outer open sequence ends.
+	// The outer background must still be reopened for the text after it.
+	assert.equal(
+		pc.bgWhiteBright(pc.bgBlack("") + "x"),
+		FMT.bgWhiteBright[0] +
+			FMT.bgBlack[0] +
+			FMT.bgWhiteBright[0] +
+			"x" +
+			FMT.bgWhiteBright[1]
+	)
+})
+
 test("non-string input", () => {
 	assert.equal(pc.red(), FMT.red[0] + "undefined" + FMT.red[1])
 	assert.equal(pc.red(undefined), FMT.red[0] + "undefined" + FMT.red[1])
